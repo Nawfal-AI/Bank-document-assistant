@@ -6,10 +6,11 @@ and generates a grounded answer with source references.
 """
 
 import os
-from langchain_openai import ChatOpenAI
+from langchain_groq import ChatGroq
+llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0, groq_api_key=os.environ["GROQ_API_KEY"])
 from langchain.prompts import ChatPromptTemplate
-from langchain.schema.runnable import RunnablePassthrough
-from langchain.schema.output_parser import StrOutputParser
+from langchain_core.runnables import RunnablePassthrough
+from langchain_core.output_parsers import StrOutputParser
 from langchain_community.vectorstores import Chroma
 
 from retriever import get_retriever
@@ -60,7 +61,7 @@ def build_rag_chain(vectorstore: Chroma):
 
     llm = ChatOpenAI(
         model="gpt-4o-mini",
-        temperature=0,              # 0 = deterministic, important for compliance use cases
+        temperature=0,
         openai_api_key=os.environ["OPENAI_API_KEY"],
     )
 

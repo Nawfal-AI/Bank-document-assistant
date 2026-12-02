@@ -5,7 +5,7 @@ for a given user question using similarity search.
 """
 
 from langchain_community.vectorstores import Chroma
-from langchain.schema import BaseRetriever
+from langchain_core.retrievers import BaseRetriever
 
 
 def get_retriever(vectorstore: Chroma, k: int = 5) -> BaseRetriever:
@@ -20,8 +20,8 @@ def get_retriever(vectorstore: Chroma, k: int = 5) -> BaseRetriever:
         search_type="mmr",
         search_kwargs={
             "k": k,
-            "fetch_k": 20,       # fetch_k > k: MMR selects diverse top-k from these
-            "lambda_mult": 0.6,  # 0 = max diversity, 1 = max relevance
+            "fetch_k": 20,
+            "lambda_mult": 0.6,
         },
     )
     return retriever
@@ -31,7 +31,7 @@ def retrieve_chunks(retriever: BaseRetriever, query: str) -> list:
     """
     Given a query string, returns the most relevant document chunks.
     """
-    results = retriever.get_relevant_documents(query)
+    results = retriever.invoke(query)
     print(f"[Retriever] Found {len(results)} chunks for query: '{query}'")
     return results
 
