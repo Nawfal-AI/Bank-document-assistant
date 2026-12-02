@@ -1,0 +1,34 @@
+# Environment
+.env
+*.env
+
+# ChromaDB vector store (too large for GitHub)
+chroma_store/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Data (add your own PDFs locally, do not commit client documents)
+data/sample_docs/*.pdf
+
+# Streamlit
+.streamlit/
+
+# macOS
+.DS_Store
+
+# Evaluation outputs
+evaluation/eval_results.csv
+
+# IDE
+.vscode/
+.idea/
