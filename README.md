@@ -241,17 +241,7 @@ This path from prototype to production typically takes 3 to 6 months with a smal
 
 ---
 
-## 11. Author
 
-**Nawfal Abdul Malick**
-MSc Artificial Intelligence, Università della Svizzera italiana (USI), 2026
-Lugano, Switzerland
-
-GitHub: [github.com/Nawfal-AI](https://github.com/Nawfal-AI)
-LinkedIn: [linkedin.com/in/nawfal-abdul-malick](https://linkedin.com/in/nawfal-abdul-malick)
-
----
-
-## 12. License
+## 11. License
 
 This project is released under the MIT License. See `LICENSE` for details.
