@@ -4,11 +4,11 @@ Wraps ChromaDB with a retriever that fetches the most relevant chunks
 for a given user question using similarity search.
 """
 
-from langchain_community.vectorstores import Chroma
-from langchain_core.retrievers import BaseRetriever
+from langchain_chroma import Chroma
+from langchain_core.vectorstores import VectorStoreRetriever
 
 
-def get_retriever(vectorstore: Chroma, k: int = 5) -> BaseRetriever:
+def get_retriever(vectorstore: Chroma, k: int = 5) -> VectorStoreRetriever:
     """
     Returns a retriever that fetches the top-k most relevant chunks.
 
@@ -27,7 +27,7 @@ def get_retriever(vectorstore: Chroma, k: int = 5) -> BaseRetriever:
     return retriever
 
 
-def retrieve_chunks(retriever: BaseRetriever, query: str) -> list:
+def retrieve_chunks(retriever: VectorStoreRetriever, query: str) -> list:
     """
     Given a query string, returns the most relevant document chunks.
     """

@@ -70,10 +70,10 @@ The assistant never answers from general knowledge. Every response is grounded i
 
 | Tool | Purpose | Why This Choice |
 |---|---|---|
-| LangChain | Orchestration framework | Industry standard for RAG pipelines; modular and production-ready |
+| LangChain 0.3 | Orchestration framework | Industry standard for RAG pipelines; modular and production-ready |
 | ChromaDB | Vector database | Runs locally with no infrastructure cost; easy to swap for Pinecone in production |
-| OpenAI text-embedding-3-small | Embedding model | High quality, low cost, optimised for retrieval tasks |
-| GPT-4o-mini | Answer generation | Accurate, fast, and cost-efficient for structured Q&A tasks |
+| sentence-transformers (all-MiniLM-L6-v2) | Embedding model | Free, runs locally, no API key needed, strong retrieval performance |
+| Groq API (Llama 3.1 8B) | Answer generation | Free tier available, very fast inference, strong instruction following |
 | Streamlit | Web UI | Rapid prototyping with a clean interface; deployable in days |
 | Ragas | Evaluation framework | Purpose-built for RAG evaluation; measures faithfulness and relevance scientifically |
 | PyPDF | PDF parsing | Reliable extraction from multi-page bank documents |
@@ -240,7 +240,6 @@ This prototype uses local components that are intentionally simple. In a product
 This path from prototype to production typically takes 3 to 6 months with a small engineering team, making it a commercially viable AI transformation project for a consulting engagement.
 
 ---
-
 
 ## 11. License
 

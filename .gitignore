@@ -1,8 +1,8 @@
-# Environment
+# Environment — never commit your real key
 .env
 *.env
 
-# ChromaDB vector store (too large for GitHub)
+# ChromaDB vector store — too large and machine-specific
 chroma_store/
 
 # Python
@@ -17,18 +17,22 @@ build/
 venv/
 env/
 
-# Data (add your own PDFs locally, do not commit client documents)
+# Data — add your own PDFs locally, do not commit them
 data/sample_docs/*.pdf
+
+# macOS junk
+.DS_Store
+__MACOSX/
 
 # Streamlit
 .streamlit/
 
-# macOS
-.DS_Store
+# IDE
+.vscode/
+.idea/
 
 # Evaluation outputs
 evaluation/eval_results.csv
 
-# IDE
-.vscode/
-.idea/
+# Broken folder created by earlier zip error — delete locally
+{data/
